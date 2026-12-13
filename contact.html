@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Computer Science & Cybersecurity</title>
+
+  <!-- Google Fonts: DM Serif Display for editorial headings + Plus Jakarta Sans for refined UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Tailwind Color Tokens & Font Families -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            offwhite: {
+              DEFAULT: '#FAF9F6',
+              pure: '#FFFFFF',
+              alabaster: '#F2EFE9',
+              ink: '#F5F4F0',
+            },
+            sage: {
+              50: '#F3F7F5',
+              100: '#E7EFEA',
+              200: '#DCE3DE',
+              300: '#B8C9BF',
+              400: '#8FA79B',
+              500: '#6E9483',
+              600: '#4A6B5D',
+              700: '#395448',
+              800: '#29362F',
+              850: '#212E28',
+              900: '#19221D',
+              950: '#111714',
+              muted: '#52615A',
+              charcoal: '#18221D',
+            },
+            tomato: {
+              DEFAULT: '#E04F33',
+              hover: '#C93E24',
+              dark: '#EE5D40',
+              tint: '#FDF1EE',
+              darktint: '#2E1A16',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Prevent Theme Flash on Load -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('atelier-verdant-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+
+  <style>
+    .hamburger-bar {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.24s ease;
+      transform-origin: center;
+    }
+
+    .menu-active .bar-top {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+
+    .menu-active .bar-mid {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .menu-active .bar-bot {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    .mobile-drawer {
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-6px);
+      overflow: hidden;
+      transition: max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.28s ease,
+                  transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-drawer.is-open {
+      max-height: 320px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes editorialReveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-reveal {
+      animation: editorialReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body data-page="contact" class="bg-offwhite text-sage-charcoal dark:bg-sage-950 dark:text-offwhite-ink font-sans antialiased transition-colors duration-300 flex flex-col min-h-screen selection:bg-tomato selection:text-white">
+
+  <!-- ======================================================================= -->
+  <!-- SHARED STICKY NAVBAR (Consistent across Home, About & Contact pages)    -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-offwhite/90 dark:bg-sage-950/90 border-b border-sage-200 dark:border-sage-800 transition-colors duration-300">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Primary Navigation">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <a href="index.html" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-9 h-9 rounded-lg bg-sage-600 dark:bg-sage-500 text-offwhite-pure flex items-center justify-center relative shadow-sm group-hover:bg-sage-700 dark:group-hover:bg-sage-600 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 19V9a7 7 0 0114 0v10M5 19h14M12 19v-7" />
+            </svg>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-tomato dark:bg-tomato-dark ring-2 ring-offwhite dark:ring-sage-950"></span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-serif text-xl sm:text-2xl tracking-tight text-sage-charcoal dark:text-offwhite-ink leading-none">
+              CS &amp; Sec Portfolio
+            </span>
+            <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-sage-muted dark:text-sage-400 mt-1 hidden sm:block">
+              Python • Web • Security
+            </span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="desktop-link relative py-2 text-sm font-semibold text-sage-muted dark:text-sage-400 hover:text-sage-charcoal dark:hover:text-offwhite-ink transition-colors duration-200">
+            Home
+            <span class="active-bar absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-tomato dark:bg-tomato-dark transform scale-x-0 transition-transform duration-300 origin-left"></span>
+          </a>
+          <a href="about.html" class="desktop-link relative py-2 text-sm font-semibold text-sage-muted dark:text-sage-400 hover:text-sage-charcoal dark:hover:text-offwhite-ink transition-colors duration-200">
+            About
+            <span class="active-bar absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-tomato dark:bg-tomato-dark transform scale-x-0 transition-transform duration-300 origin-left"></span>
+          </a>
+          <a href="contact.html" aria-current="page" class="desktop-link relative py-2 text-sm font-semibold text-sage-charcoal dark:text-offwhite-ink transition-colors duration-200">
+            Contact
+            <span class="active-bar absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-tomato dark:bg-tomato-dark transform scale-x-100 transition-transform duration-300 origin-left"></span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <button
+            type="button"
+            id="theme-toggle"
+            aria-label="Toggle dark and light theme"
+            title="Switch color theme"
+            class="p-2.5 rounded-xl bg-offwhite-alabaster hover:bg-sage-100 dark:bg-sage-900 dark:hover:bg-sage-850 text-sage-charcoal dark:text-offwhite-ink border border-sage-200 dark:border-sage-800 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sage-600 dark:focus:ring-sage-500"
+          >
+            <svg class="w-4.5 h-4.5 hidden dark:block text-offwhite-ink transition-transform duration-300" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-4.5 h-4.5 block dark:hidden text-sage-charcoal transition-transform duration-300" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="hamburger-btn"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Toggle navigation menu"
+            class="md:hidden p-2.5 rounded-xl bg-offwhite-alabaster hover:bg-sage-100 dark:bg-sage-900 dark:hover:bg-sage-850 text-sage-charcoal dark:text-offwhite-ink border border-sage-200 dark:border-sage-800 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-sage-600"
+          >
+            <div class="w-5 h-3.5 flex flex-col justify-between items-center">
+              <span class="hamburger-bar bar-top block w-5 h-0.5 bg-current rounded-full"></span>
+              <span class="hamburger-bar bar-mid block w-5 h-0.5 bg-current rounded-full"></span>
+              <span class="hamburger-bar bar-bot block w-5 h-0.5 bg-current rounded-full"></span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Smooth Animated Mobile Navigation Drawer -->
+      <div id="mobile-drawer" class="mobile-drawer md:hidden border-t border-sage-200 dark:border-sage-800">
+        <div class="py-3.5 space-y-1.5">
+          <a href="index.html" class="mobile-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-sage-muted dark:text-sage-400 hover:bg-offwhite-alabaster dark:hover:bg-sage-900 transition-colors">
+            <span>Home</span>
+            <span class="mobile-dot w-2 h-2 rounded-full bg-tomato dark:bg-tomato-dark opacity-0 transition-opacity"></span>
+          </a>
+          <a href="about.html" class="mobile-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-sage-muted dark:text-sage-400 hover:bg-offwhite-alabaster dark:hover:bg-sage-900 transition-colors">
+            <span>About</span>
+            <span class="mobile-dot w-2 h-2 rounded-full bg-tomato dark:bg-tomato-dark opacity-0 transition-opacity"></span>
+          </a>
+          <a href="contact.html" aria-current="page" class="mobile-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold bg-sage-100 dark:bg-sage-850 text-sage-charcoal dark:text-offwhite-ink transition-colors">
+            <span>Contact</span>
+            <span class="mobile-dot w-2 h-2 rounded-full bg-tomato dark:bg-tomato-dark opacity-100 transition-opacity"></span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- CONTACT PAGE CONTENT (2-Column Layout + Real-Time Form Validation)    -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 page-reveal">
+    <section aria-labelledby="contact-title">
+      
+      <!-- Contact Header -->
+      <div class="max-w-2xl mb-10 sm:mb-12">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-sage-100 text-sage-600 dark:bg-sage-850 dark:text-sage-500 border border-sage-200 dark:border-sage-800 mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-tomato dark:bg-tomato-dark"></span>
+          Contact
+        </span>
+        <h1 id="contact-title" class="font-serif text-4xl sm:text-5xl text-sage-charcoal dark:text-offwhite-ink leading-[1.12] mb-4">
+          Send a message.
+        </h1>
+        <p class="text-base text-sage-muted dark:text-sage-400 leading-relaxed">
+          Fill out the form below to test validation or get in touch regarding entry-level coding tasks and projects.
+        </p>
+      </div>
+
+      <!-- Two-Column Grid: Info Sidebar (Left) + Validated Form (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        
+        <!-- Left Column: Details -->
+        <aside class="lg:col-span-5 bg-offwhite-alabaster dark:bg-sage-900 rounded-2xl p-7 sm:p-8 border border-sage-200 dark:border-sage-800 space-y-6">
+          <div class="flex items-center justify-between">
+            <h2 class="font-serif text-2xl text-sage-charcoal dark:text-offwhite-ink">Details</h2>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-sage-100 dark:bg-sage-850 text-sage-600 dark:text-sage-500 border border-sage-200 dark:border-sage-800">
+              <span class="w-1.5 h-1.5 rounded-full bg-sage-600 dark:bg-sage-500"></span>
+              Available
+            </span>
+          </div>
+
+          <p class="text-sm text-sage-muted dark:text-sage-400 leading-relaxed">
+            Open to beginner-friendly programming tasks, frontend layouts, and Python projects.
+          </p>
+
+          <div class="space-y-5 pt-2 border-t border-sage-200 dark:border-sage-800 text-sm">
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-offwhite-pure dark:bg-sage-850 text-sage-600 dark:text-sage-500 border border-sage-200 dark:border-sage-800 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold text-sage-charcoal dark:text-offwhite-ink">Platforms</div>
+                <div class="text-sage-muted dark:text-sage-400 mt-0.5">GitHub &amp; Freelancer.com</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-offwhite-pure dark:bg-sage-850 text-sage-600 dark:text-sage-500 border border-sage-200 dark:border-sage-800 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold text-sage-charcoal dark:text-offwhite-ink">Location</div>
+                <div class="text-sage-muted dark:text-sage-400 mt-0.5">Karachi, Pakistan</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-offwhite-pure dark:bg-sage-850 text-sage-600 dark:text-sage-500 border border-sage-200 dark:border-sage-800 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold text-sage-charcoal dark:text-offwhite-ink">Focus</div>
+                <div class="text-sage-muted dark:text-sage-400 mt-0.5">Python, Web &amp; Cybersecurity</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Column: Interactive Validated Contact Form -->
+        <div class="lg:col-span-7 bg-offwhite-pure dark:bg-sage-900 rounded-2xl p-7 sm:p-9 border border-sage-200 dark:border-sage-800 shadow-sm">
+          
+          <!-- Editorial Success Confirmation Card -->
+          <div
+            id="form-success-card"
+            role="status"
+            aria-live="polite"
+            class="hidden rounded-xl bg-sage-100 dark:bg-sage-850 border border-sage-300 dark:border-sage-800 p-6 sm:p-7"
+          >
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-sage-600 dark:bg-sage-500 text-offwhite-pure flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div class="flex-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-sage-600 dark:text-sage-500">Form Validated</span>
+                <h3 class="font-serif text-2xl text-sage-charcoal dark:text-offwhite-ink mt-1">Message ready.</h3>
+                <p id="form-success-details" class="text-sm text-sage-muted dark:text-sage-400 mt-2 leading-relaxed">
+                  All fields passed validation (no backend required).
+                </p>
+                <button
+                  type="button"
+                  id="send-another-btn"
+                  class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold text-tomato dark:text-tomato-dark bg-offwhite-pure dark:bg-sage-900 border border-sage-200 dark:border-sage-800 hover:border-tomato transition-colors cursor-pointer"
+                >
+                  Send another message
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <form id="contact-form" novalidate class="space-y-6">
+            <div>
+              <label for="input-name" class="block text-sm font-semibold text-sage-charcoal dark:text-offwhite-ink mb-2">
+                Full Name <span class="text-tomato dark:text-tomato-dark">*</span>
+              </label>
+              <input
+                type="text"
+                id="input-name"
+                name="name"
+                placeholder="Your name"
+                autocomplete="name"
+                aria-describedby="error-name"
+                class="w-full px-4 py-3 rounded-xl text-sm bg-offwhite dark:bg-sage-950 text-sage-charcoal dark:text-offwhite-ink border border-sage-200 dark:border-sage-800 placeholder-sage-400 focus:outline-none focus:ring-2 focus:ring-sage-600 dark:focus:ring-sage-500 focus:border-sage-600 transition-all"
+              />
+              <p id="error-name" class="hidden mt-2 text-xs font-semibold text-tomato dark:text-tomato-dark flex items-center gap-1.5" role="alert"></p>
+            </div>
+
+            <div>
+              <label for="input-email" class="block text-sm font-semibold text-sage-charcoal dark:text-offwhite-ink mb-2">
+                Email Address <span class="text-tomato dark:text-tomato-dark">*</span>
+              </label>
+              <input
+                type="email"
+                id="input-email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                aria-describedby="error-email"
+                class="w-full px-4 py-3 rounded-xl text-sm bg-offwhite dark:bg-sage-950 text-sage-charcoal dark:text-offwhite-ink border border-sage-200 dark:border-sage-800 placeholder-sage-400 focus:outline-none focus:ring-2 focus:ring-sage-600 dark:focus:ring-sage-500 focus:border-sage-600 transition-all"
+              />
+              <p id="error-email" class="hidden mt-2 text-xs font-semibold text-tomato dark:text-tomato-dark flex items-center gap-1.5" role="alert"></p>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="input-message" class="block text-sm font-semibold text-sage-charcoal dark:text-offwhite-ink">
+                  Message <span class="text-tomato dark:text-tomato-dark">*</span>
+                </label>
+                <span id="char-counter" class="text-xs font-medium text-sage-muted dark:text-sage-400">
+                  0 / 15 min characters
+                </span>
+              </div>
+              <textarea
+                id="input-message"
+                name="message"
+                rows="4"
+                placeholder="Write your message here..."
+                aria-describedby="error-message"
+                class="w-full px-4 py-3 rounded-xl text-sm bg-offwhite dark:bg-sage-950 text-sage-charcoal dark:text-offwhite-ink border border-sage-200 dark:border-sage-800 placeholder-sage-400 focus:outline-none focus:ring-2 focus:ring-sage-600 dark:focus:ring-sage-500 focus:border-sage-600 transition-all resize-y"
+              ></textarea>
+              <p id="error-message" class="hidden mt-2 text-xs font-semibold text-tomato dark:text-tomato-dark flex items-center gap-1.5" role="alert"></p>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-xl text-sm font-semibold text-white bg-tomato hover:bg-tomato-hover dark:bg-tomato-dark dark:hover:bg-tomato active:scale-[0.99] shadow-sm transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-tomato focus:ring-offset-2 dark:focus:ring-offset-sage-900"
+            >
+              Send Message
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- SHARED EDITORIAL FOOTER (Consistent across Home, About & Contact pages) -->
+  <!-- ======================================================================= -->
+  <footer class="border-t border-sage-200 dark:border-sage-800 bg-offwhite-alabaster dark:bg-sage-900 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-sage-200 dark:border-sage-800">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-tomato dark:bg-tomato-dark"></span>
+            <span class="font-serif text-xl text-sage-charcoal dark:text-offwhite-ink">CS &amp; Sec Portfolio</span>
+          </div>
+          <p class="text-xs sm:text-sm text-sage-muted dark:text-sage-400 mt-3 max-w-sm leading-relaxed">
+            Computer Science undergraduate projects in Python, web development, and cybersecurity.
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-sage-charcoal dark:text-offwhite-ink mb-3">Navigation</h3>
+          <ul class="space-y-2 text-sm text-sage-muted dark:text-sage-400">
+            <li><a href="index.html" class="hover:text-tomato dark:hover:text-tomato-dark transition-colors">Home</a></li>
+            <li><a href="about.html" class="hover:text-tomato dark:hover:text-tomato-dark transition-colors">About</a></li>
+            <li><a href="contact.html" class="hover:text-tomato dark:hover:text-tomato-dark transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-sage-charcoal dark:text-offwhite-ink mb-3">Profile</h3>
+          <ul class="space-y-2 text-sm text-sage-muted dark:text-sage-400">
+            <li>Python • HTML/CSS/JS • Git</li>
+            <li>Karachi, Pakistan</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-sage-muted dark:text-sage-400">
+        <p>&copy; <span id="current-year"></span> CS &amp; Sec Portfolio. All rights reserved.</p>
+        <p>Task 3 — Multi-Page Website with Form Validation</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
